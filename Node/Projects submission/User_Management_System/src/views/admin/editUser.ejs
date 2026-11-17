@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= typeof title !== 'undefined' ? title : 'Edit User' %></title>
+    <link rel="stylesheet" href="/style/style.css">
+</head>
+
+<body class="form-page admin-theme">
+    <main>
+        <h1>Edit User</h1>
+
+        <form action="/admin/users/edit/<%= editUser._id %>" method="POST" enctype="multipart/form-data">
+            <div class="form-field">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" value="<%= editUser.name %>" required>
+            </div>
+
+            <div class="form-field">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" value="<%= editUser.email %>" required>
+            </div>
+
+            <div class="form-field">
+                <label for="mobile">Mobile Number *</label>
+                <input type="tel" id="mobile" name="mobile" pattern="[0-9]{10}" value="<%= editUser.mobile %>" required>
+                <small>Enter a valid 10-digit phone number.</small>
+            </div>
+
+            <div class="form-field">
+                <label for="role">Role *</label>
+                <select id="role" name="role" required>
+                    <option value="user" <%= editUser.role === 'user' ? 'selected' : '' %>>User</option>
+                    <option value="manager" <%= editUser.role === 'manager' ? 'selected' : '' %>>Manager</option>
+                    <option value="admin" <%= editUser.role === 'admin' ? 'selected' : '' %>>Admin</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label for="isActive">Account Status *</label>
+                <% const isCurrentlyActive = editUser.isActive === true || editUser.isActive === 'true'; %>
+                <select id="isActive" name="isActive" required>
+                    <option value="true" <%= isCurrentlyActive ? 'selected' : '' %>>Active</option>
+                    <option value="false" <%= !isCurrentlyActive ? 'selected' : '' %>>Inactive</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label for="profilePicture">Profile Picture</label>
+                <% if (editUser.profilePicture && editUser.profilePicture !== 'Profile image') { %>
+                    <div style="margin-bottom: 10px;">
+                        <img src="<%= editUser.profilePicture %>" alt="Current Profile" width="70" height="70" style="border-radius: 50%; object-fit: cover;">
+                    </div>
+                <% } %>
+                <input type="file" id="profilePicture" name="profilePicture" accept="image/*">
+                <small>Leave blank to keep current picture.</small>
+            </div>
+
+            <button type="submit">Update User</button>
+            <a href="/admin/users" style="display: block; text-align: center; margin-top: 12px;">Cancel</a>
+        </form>
+
+        <% if (typeof error !== 'undefined' && error) { %>
+            <p role="alert"><%= error %></p>
+        <% } %>
+    </main>
+</body>
+
+</html>

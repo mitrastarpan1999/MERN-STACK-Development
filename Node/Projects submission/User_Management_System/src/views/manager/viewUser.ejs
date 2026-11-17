@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= typeof title !== 'undefined' ? title : 'View Users' %></title>
+    <link rel="stylesheet" href="/style/style.css">
+</head>
+
+<body class="manager-directory">
+    <nav aria-label="Manager navigation">
+        <a href="/manager/dashboard">Manager Console</a>
+        <a href="/manager/dashboard">Dashboard</a>
+        <a href="/manager/logout">Logout</a>
+    </nav>
+
+    <main>
+        <div class="directory-heading">
+            <div>
+                <h1>Team Directory</h1>
+                <p>View registered users, roles, and account statuses (read-only).</p>
+            </div>
+        </div>
+
+        <div class="user-table-wrap">
+            <table class="user-table">
+                <thead>
+                    <tr>
+                        <th scope="col">User</th>
+                        <th scope="col">Mobile</th>
+                        <th scope="col">Role</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Joined</th>
+                        <th scope="col" class="actions-cell">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (typeof users !== 'undefined' && users.length > 0) { %>
+                        <% users.forEach((item) => { %>
+                            <% const active = item.isActive === true || item.isActive === 'true'; %>
+                            <tr>
+                                <td class="user-cell">
+                                    <div class="user-identity">
+                                        <% if (item.profilePicture && item.profilePicture !== 'Profile image') { %>
+                                            <img src="<%= item.profilePicture %>" alt="<%= item.name %>" width="40" height="40">
+                                        <% } else { %>
+                                            <div class="user-avatar" aria-hidden="true">
+                                                <%= (item.name || '?').charAt(0).toUpperCase() %>
+                                            </div>
+                                        <% } %>
+                                        <div>
+                                            <div class="user-name"><%= item.name %></div>
+                                            <div class="user-email"><%= item.email %></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><%= item.mobile %></td>
+                                <td>
+                                    <span class="role-badge <%= item.role === 'admin' ? 'role-admin' : (item.role === 'manager' ? 'role-manager' : 'role-user') %>">
+                                        <%= item.role %>
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="status-badge <%= active ? 'status-active' : 'status-inactive' %>">
+                                        <%= active ? 'Active' : 'Inactive' %>
+                                    </span>
+                                </td>
+                                <td><%= item.createdAt ? new Date(item.createdAt).toLocaleDateString('en-GB') : 'N/A' %></td>
+                                <td class="actions-cell">
+                                    <a href="/manager/users/view/<%= item._id %>" class="button button-secondary">View</a>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="6" class="empty-users">No users found in the directory.</td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+
+</html>

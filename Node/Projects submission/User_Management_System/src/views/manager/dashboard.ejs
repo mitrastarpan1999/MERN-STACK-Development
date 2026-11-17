@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= typeof title !== 'undefined' ? title : 'Manager Dashboard' %></title>
+    <link rel="stylesheet" href="/style/style.css">
+</head>
+
+<body class="manager-dashboard">
+    <nav aria-label="Manager navigation">
+        <a href="/manager/dashboard">Manager Console</a>
+        <span>Manager: <strong><%= user.name %></strong></span>
+        <a href="/manager/logout">Logout</a>
+    </nav>
+
+    <main>
+        <h1>Manager Workspace</h1>
+        <p>Team directory overview and personal profile settings.</p>
+        <p>Role: <%= user.role %></p>
+
+        <section>
+            <h2>Account Overview</h2>
+            <dl>
+                <dt>Role Status</dt>
+                <dd><%= user.role %></dd>
+
+                <dt>Session Count</dt>
+                <dd><%= user.loginCount || 1 %></dd>
+
+                <dt>Access Level</dt>
+                <dd>Manager (Read-Only Directory)</dd>
+
+                <dt>Recent Login</dt>
+                <dd><%= user.lastLoginAt ? new Date(user.lastLoginAt).toLocaleString() : 'Active Now' %></dd>
+            </dl>
+        </section>
+
+        <section>
+            <h2>Manager Profile</h2>
+            <% if (user.profilePicture && user.profilePicture !== 'Profile image') { %>
+                <p><img src="<%= user.profilePicture %>" alt="Profile Picture" width="70" height="70"></p>
+            <% } %>
+            <dl>
+                <dt>Full Name</dt>
+                <dd><%= user.name %></dd>
+
+                <dt>Email Address</dt>
+                <dd><%= user.email %></dd>
+
+                <dt>Mobile</dt>
+                <dd><%= user.mobile %></dd>
+
+                <dt>Account Created</dt>
+                <dd><%= user.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'N/A' %></dd>
+            </dl>
+        </section>
+
+        <section>
+            <h2>Quick Actions</h2>
+            <ul>
+                <li><a href="/manager/users">View Users</a></li>
+                <li><a href="/manager/profile/edit">Edit Profile</a></li>
+                <li><a href="/manager/profile/changePassword">Change Password</a></li>
+            </ul>
+        </section>
+    </main>
+</body>
+
+</html>

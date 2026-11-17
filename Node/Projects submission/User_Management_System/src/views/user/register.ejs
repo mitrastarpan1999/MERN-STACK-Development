@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= typeof title !== 'undefined' ? title : 'User Registration' %></title>
+    <link rel="stylesheet" href="/style/style.css">
+</head>
+
+<body class="form-page user-theme">
+    <main>
+        <h1>Create an Account</h1>
+
+        <form action="/register" method="POST" enctype="multipart/form-data">
+            <div class="form-field">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-field">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-field">
+                <label for="mobile">Mobile Number *</label>
+                <input type="tel" id="mobile" name="mobile" pattern="[0-9]{10}" required>
+                <small>Enter a valid 10-digit phone number.</small>
+            </div>
+
+            <div class="form-field">
+                <label for="password">Password *</label>
+                <input type="password" id="password" name="password" minlength="6" required>
+            </div>
+
+            <div class="form-field">
+                <label for="confirmPassword">Confirm Password *</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" minlength="6" required>
+            </div>
+
+            <div class="form-field">
+                <label for="profilePicture">Profile Picture</label>
+                <input type="file" id="profilePicture" name="profilePicture" accept="image/*">
+            </div>
+
+            <button type="submit">Register</button>
+        </form>
+        <p>Already has an account <a href="/login">Login here</a></p>
+        <% if (typeof error !== 'undefined' && error) { %>
+            <p role="alert"><%= error %></p>
+        <% } %>
+    </main>
+</body>
+
+</html>

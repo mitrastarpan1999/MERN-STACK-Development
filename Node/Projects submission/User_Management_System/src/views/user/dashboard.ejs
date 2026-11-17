@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= typeof title !== 'undefined' ? title : 'Dashboard' %></title>
+    <link rel="stylesheet" href="/style/style.css">
+</head>
+
+<body class="user-dashboard">
+    <nav aria-label="Account navigation">
+        <a href="/user/dashboard">Employee management system</a>
+        <span>Logged in as: <strong><%= user.name %></strong></span>
+        <a href="/logout">Logout</a>
+    </nav>
+
+    <main>
+        <h1>Welcome, <%= user.name %>!</h1>
+        <p>Here is your account overview and recent activity.</p>
+        <p>Role: <%= user.role %></p>
+
+        <section>
+            <h2>Account Overview</h2>
+            <dl>
+                <dt>Total Logins</dt>
+                <dd><%= user.loginCount || 1 %></dd>
+
+                <dt>Account Status</dt>
+                <dd><%= user.isActive ? user.isActive : 'Active' %></dd>
+
+                <dt>Last Login</dt>
+                <dd><%= user.lastLoginAt ? new Date(user.lastLoginAt).toLocaleString() : 'First Session' %></dd>
+            </dl>
+        </section>
+
+        <section>
+            <h2>Profile Information</h2>
+            <% if (user.profilePicture) { %>
+                <p><img src="<%= user.profilePicture %>" alt="Profile Picture" width="80" height="80"></p>
+            <% } %>
+            <dl>
+                <dt>Full Name</dt>
+                <dd><%= user.name %></dd>
+
+                <dt>Email Address</dt>
+                <dd><%= user.email %></dd>
+
+                <dt>Mobile Number</dt>
+                <dd><%= user.mobile %></dd>
+
+                <dt>Account Created</dt>
+                <dd><%= user.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'N/A' %></dd>
+            </dl>
+        </section>
+
+        <section>
+            <h2>Quick Actions</h2>
+            <ul>
+                <li><a href="/profile/edit">Edit Profile</a></li>
+                <li><a href="/profile/changePassword">Change Password</a></li>
+            </ul>
+        </section>
+    </main>
+</body>
+
+</html>

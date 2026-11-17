@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= typeof title !== 'undefined' ? title : 'Login' %></title>
+    <link rel="stylesheet" href="/style/style.css">
+</head>
+
+<body class="form-page user-theme">
+    <main>
+        <h1>Login</h1>
+
+        <% if (typeof error !== 'undefined' && error) { %>
+            <p role="alert"><%= error %></p>
+        <% } %>
+
+        <form action="/login" method="POST">
+            <div class="form-field">
+                <label for="email">Email address</label>
+                <input type="email" id="email" name="email" autocomplete="email" required>
+            </div>
+
+            <div class="form-field">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" autocomplete="current-password" required>
+            </div>
+
+            <button type="submit">Log In</button>
+        </form>
+
+        <p>Don't have an account? <a href="/register">Register here</a></p>
+    </main>
+</body>
+
+</html>

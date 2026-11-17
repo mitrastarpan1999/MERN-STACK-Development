@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= typeof title !== 'undefined' ? title : 'User Details' %></title>
+    <link rel="stylesheet" href="/style/style.css">
+</head>
+
+<body class="admin-dashboard">
+    <nav aria-label="Manager navigation">
+        <a href="/manager/dashboard">Manager Console</a>
+        <a href="/manager/users">Back to Directory</a>
+        <a href="/manager/logout">Logout</a>
+    </nav>
+
+    <main>
+        <h1>User Details</h1>
+        <p>Read-only profile overview for <strong><%= targetUser.name %></strong>.</p>
+
+        <% const active = targetUser.isActive === true || targetUser.isActive === 'true'; %>
+
+        <section>
+            <h2>Profile Information</h2>
+            <p>
+                <img src="<%= (targetUser.profilePicture && targetUser.profilePicture !== 'Profile image') ? targetUser.profilePicture : 'https://cdn-icons-png.flaticon.com/256/3135/3135715.png' %>"
+                    alt="Profile Picture" width="80" height="80"
+                    style="border-radius: 50%; object-fit: cover;">
+            </p>
+            <dl>
+                <dt>Full Name</dt>
+                <dd><%= targetUser.name %></dd>
+
+                <dt>Email Address</dt>
+                <dd><%= targetUser.email %></dd>
+
+                <dt>Mobile Number</dt>
+                <dd><%= targetUser.mobile %></dd>
+
+                <dt>Assigned Role</dt>
+                <dd><%= targetUser.role %></dd>
+
+                <dt>Account Status</dt>
+                <dd><%= active ? 'Active' : 'Inactive' %></dd>
+
+                <dt>Joined On</dt>
+                <dd><%= targetUser.createdAt ? new Date(targetUser.createdAt).toLocaleDateString('en-GB') : 'N/A' %></dd>
+
+                <dt>Last Updated</dt>
+                <dd><%= targetUser.updatedAt ? new Date(targetUser.updatedAt).toLocaleString() : 'N/A' %></dd>
+            </dl>
+        </section>
+
+        <div style="margin-top: 16px;">
+            <a href="/manager/users" class="button button-secondary">← Back to Users</a>
+        </div>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= typeof title !== 'undefined' ? title : 'Admin Dashboard' %></title>
+    <link rel="stylesheet" href="/style/style.css">
+</head>
+
+<body class="admin-dashboard">
+    <nav aria-label="Admin navigation">
+        <a href="/admin/dashboard">Admin Console</a>
+        <span>Admin: <strong><%= user.name %></strong></span>
+        <a href="/admin/logout">Logout</a>
+    </nav>
+
+    <main>
+        <h1>Admin Workspace</h1>
+        <p>System controls, directory access, and administrative management.</p>
+        <p>Role: <%= user.role %></p>
+
+        <section>
+            <h2>Account Overview</h2>
+            <dl>
+                <dt>Role Status</dt>
+                <dd><%= user.role %></dd>
+
+                <dt>Session Count</dt>
+                <dd><%= user.loginCount || 1 %></dd>
+
+                <dt>Access Level</dt>
+                <dd>Root Admin</dd>
+
+                <dt>Last Login</dt>
+                <dd><%= typeof loginData !== 'undefined' && loginData && loginData.loginAt ? new Date(loginData.loginAt).toLocaleString() : 'Active Now' %></dd>
+            </dl>
+        </section>
+
+        <section>
+            <h2>Administrator Profile</h2>
+            <% if (user.profilePicture && user.profilePicture !== 'Profile image') { %>
+                <p><img src="<%= user.profilePicture %>" alt="Profile Picture" width="70" height="70"></p>
+            <% } %>
+            <dl>
+                <dt>Full Name</dt>
+                <dd><%= user.name %></dd>
+
+                <dt>Email Address</dt>
+                <dd><%= user.email %></dd>
+
+                <dt>Mobile</dt>
+                <dd><%= user.mobile %></dd>
+
+                <dt>Account Created</dt>
+                <dd><%= user.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'N/A' %></dd>
+            </dl>
+        </section>
+
+        <section>
+            <h2>Administration</h2>
+            <ul>
+                <li><a href="/admin/users">Manage Users</a></li>
+                <li><a href="/admin/users/create">Create New User</a></li>
+                <li><a href="/admin/profile/edit">Edit Profile</a></li>
+                <li><a href="/admin/profile/changePassword">Change Password</a></li>
+            </ul>
+        </section>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= typeof title !== 'undefined' ? title : 'Edit Profile' %></title>
+    <link rel="stylesheet" href="/style/style.css">
+</head>
+
+<body class="form-page user-theme">
+    <main>
+        <h1>Edit your profile</h1>
+
+        <form action="/profile/edit" method="POST" enctype="multipart/form-data">
+            <div class="form-field">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" value="<%= user.name %>" required>
+            </div>
+
+            <div class="form-field">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" value="<%= user.email %>" readonly>
+                <small>Email cannot be changed.</small>
+            </div>
+
+            <div class="form-field">
+                <label for="mobile">Mobile Number *</label>
+                <input type="tel" id="mobile" name="mobile" pattern="[0-9]{10}" value="<%= user.mobile %>" required>
+                <small>Enter a valid 10-digit phone number.</small>
+            </div>
+
+            <div class="form-field">
+                <label for="profilePicture">Profile Picture</label>
+                <% if (user.profilePicture && user.profilePicture !== 'Profile image') { %>
+                    <div style="margin-bottom: 10px;">
+                        <img src="<%= user.profilePicture %>" alt="Current Profile" width="70" height="70" style="border-radius: 50%; object-fit: cover;">
+                    </div>
+                <% } %>
+                <input type="file" id="profilePicture" name="profilePicture" accept="image/*">
+                <small>Leave blank to keep your current picture.</small>
+            </div>
+
+            <button type="submit">Save Changes</button>
+            <a href="/user/dashboard" style="display: block; text-align: center; margin-top: 12px;">Cancel</a>
+        </form>
+
+        <% if (typeof error !== 'undefined' && error) { %>
+            <p role="alert"><%= error %></p>
+        <% } %>
+    </main>
+</body>
+
+</html>
