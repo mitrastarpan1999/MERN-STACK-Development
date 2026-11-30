@@ -1,0 +1,364 @@
+<%- include('../partials/header') %>
+  <%- include('../partials/navbar', { user: data }) %>
+
+    <main class="container my-5">
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4 d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+          <div class="d-flex align-items-center gap-3">
+            <img src="<%= data.avatar %>" alt="<%= data.name %>" class="rounded-circle border object-fit-cover"
+              width="72" height="72">
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-1">
+                <h3 class="mb-0 fw-bold">
+                  <%= data.name %>
+                </h3>
+                <span
+                  class="badge text-uppercase <%= data.role === 'admin' ? 'bg-danger' : data.role === 'manager' ? 'bg-success' : 'bg-primary' %>">
+                  <%= data.role %>
+                </span>
+              </div>
+              <p class="text-muted mb-0 small">
+                <%= data.email %> &bull; <%= data.mobile %>
+              </p>
+              <% if (data.role === 'user') { %>
+                <p class="text-muted mb-0 fs-6">
+                  Reporting Manager:
+                  <strong><%= data.managerId ? data.managerId.name : 'Not Assigned' %></strong>
+                </p>
+              <% } %>
+            </div>
+          </div>
+
+          <div class="d-flex gap-2">
+            <a href="/profile/edit" class="btn btn-outline-secondary btn-sm">Edit Profile</a>
+            <% if (data.role==='admin' || data.role==='manager' ) { %>
+              <a href="/tasks/create" class="btn btn-primary btn-sm">+ Create Task</a>
+              <% } %>
+          </div>
+        </div>
+      </div>
+
+      <% if (data.role==='admin' ) { %>
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <p class="text-muted small mb-1">Total Users</p>
+                <h3 class="fw-bold mb-0">
+                  <%= typeof stats !=='undefined' ? stats.totalUsers : 0 %>
+                </h3>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <p class="text-muted small mb-1">Total Tasks</p>
+                <h3 class="fw-bold mb-0">
+                  <%= typeof stats !=='undefined' ? stats.totalTasks : 0 %>
+                </h3>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <p class="text-muted small mb-1">Completed Tasks</p>
+                <h3 class="fw-bold text-success mb-0">
+                  <%= typeof stats !=='undefined' ? stats.completedTasks : 0 %>
+                </h3>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <p class="text-muted small mb-1">Pending Tasks</p>
+                <h3 class="fw-bold text-warning mb-0">
+                  <%= typeof stats !=='undefined' ? stats.pendingTasks : 0 %>
+                </h3>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <h5 class="fw-bold mb-2">User & Role Management</h5>
+                <p class="text-muted small">Create managers and employees, assign roles, activate/deactivate accounts,
+                  or manage user access.</p>
+                <a href="/users" class="btn btn-dark btn-sm">Manage Users</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <h5 class="fw-bold mb-2">Organization Tasks & Reports</h5>
+                <p class="text-muted small">Oversee all tasks across teams, review assignment history logs, and track
+                  manager performance.</p>
+                <a href="/tasks" class="btn btn-outline-dark btn-sm">View All Tasks</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <% } %>
+
+          <% if (data.role==='manager' ) { %>
+            <div class="row g-3 mb-4">
+              <div class="col-6 col-md-3">
+                <div class="card border-0 shadow-sm h-100">
+                  <div class="card-body">
+                    <p class="text-muted small mb-1">My Team Members</p>
+                    <h3 class="fw-bold mb-0">
+                      <%= typeof teamMembers !=='undefined' ? teamMembers.length : 0 %>
+                    </h3>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="card border-0 shadow-sm h-100">
+                  <div class="card-body">
+                    <p class="text-muted small mb-1">Team Tasks</p>
+                    <h3 class="fw-bold mb-0">
+                      <%= typeof stats !=='undefined' ? stats.teamTasks : 0 %>
+                    </h3>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="card border-0 shadow-sm h-100">
+                  <div class="card-body">
+                    <p class="text-muted small mb-1">Completed</p>
+                    <h3 class="fw-bold text-success mb-0">
+                      <%= typeof stats !=='undefined' ? stats.completedTasks : 0 %>
+                    </h3>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="card border-0 shadow-sm h-100">
+                  <div class="card-body">
+                    <p class="text-muted small mb-1">Overdue Tasks</p>
+                    <h3 class="fw-bold text-danger mb-0">
+                      <%= typeof stats !=='undefined' ? stats.overdueTasks : 0 %>
+                    </h3>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <div class="card border-0 shadow-sm mb-4">
+              <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 fw-bold">My Team Members</h5>
+                <a href="/users" class="btn btn-dark btn-sm">View Users</a>
+                <span class="badge bg-primary-subtle text-primary border border-primary-subtle">
+                  <%= typeof teamMembers !=='undefined' ? teamMembers.length : 0 %> Assigned
+                </span>
+              </div>
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Employee</th>
+                        <th>Email</th>
+                        <th>Mobile</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <% if (typeof teamMembers !=='undefined' && teamMembers.length> 0) { %>
+                        <% teamMembers.forEach(member=> { %>
+                          <tr>
+                            <td>
+                              <div class="d-flex align-items-center gap-2">
+                                <img src="<%= member.avatar %>" alt="<%= member.name %>"
+                                  class="rounded-circle border object-fit-cover" width="36" height="36">
+                                <span class="fw-semibold">
+                                  <%= member.name %>
+                                </span>
+                              </div>
+                            </td>
+                            <td class="small">
+                              <%= member.email %>
+                            </td>
+                            <td class="small text-muted">
+                              <%= member.mobile %>
+                            </td>
+                            <td>
+                              <span
+                                class="badge <%= member.status ? 'bg-success-subtle text-success border border-success-subtle' : 'bg-secondary-subtle text-secondary border border-secondary-subtle' %>">
+                                <%= member.status ? 'Active' : 'Inactive' %>
+                              </span>
+                            </td>
+                          </tr>
+                          <% }) %>
+                            <% } else { %>
+                              <tr>
+                                <td colspan="4" class="text-center text-muted py-4">No employees have been assigned to
+                                  your team yet.</td>
+                              </tr>
+                              <% } %>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+              <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 fw-bold">Recent Team Assignments</h5>
+                <a href="/tasks" class="btn btn-outline-primary btn-sm">Manage All Tasks</a>
+              </div>
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Title</th>
+                        <th>Assigned To</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Due Date</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <% if (typeof tasks !=='undefined' && tasks.length> 0) { %>
+                        <% tasks.forEach(task=> { %>
+                          <tr>
+                            <td class="fw-semibold">
+                              <%= task.title %>
+                            </td>
+                            <td>
+                              <%= task.assignedTo ? task.assignedTo.name : 'Unassigned' %>
+                            </td>
+                            <td><span class="badge bg-secondary">
+                                <%= task.priority %>
+                              </span></td>
+                            <td><span class="badge bg-info text-dark">
+                                <%= task.status %>
+                              </span></td>
+                            <td>
+                              <%= task.dueDate ? new Date(task.dueDate).toLocaleDateString() : 'N/A' %>
+                            </td>
+                            <td><a href="/tasks/<%= task._id %>" class="btn btn-sm btn-outline-dark">View</a></td>
+                          </tr>
+                          <% }) %>
+                            <% } else { %>
+                              <tr>
+                                <td colspan="6" class="text-center text-muted py-4">No team tasks assigned yet.</td>
+                              </tr>
+                              <% } %>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <% } %>
+
+              <% if (data.role==='user' ) { %>
+                <div class="row g-3 mb-4">
+                  <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100">
+                      <div class="card-body">
+                        <p class="text-muted small mb-1">Assigned to Me</p>
+                        <h3 class="fw-bold mb-0">
+                          <%= typeof tasks !=='undefined' ? tasks.length : 0 %>
+                        </h3>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100">
+                      <div class="card-body">
+                        <p class="text-muted small mb-1">In Progress</p>
+                        <h3 class="fw-bold text-primary mb-0">
+                          <%= typeof tasks !=='undefined' ? tasks.filter(t=> t.status === 'In Progress').length : 0 %>
+                        </h3>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100">
+                      <div class="card-body">
+                        <p class="text-muted small mb-1">Completed</p>
+                        <h3 class="fw-bold text-success mb-0">
+                          <%= typeof tasks !=='undefined' ? tasks.filter(t=> t.status === 'Completed').length : 0 %>
+                        </h3>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card border-0 shadow-sm">
+                  <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 fw-bold">My Assigned Tasks</h5>
+                    <a href="/tasks" class="btn btn-outline-primary btn-sm">View All</a>
+                  </div>
+                  <div class="card-body p-0">
+                    <div class="table-responsive">
+                      <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                          <tr>
+                            <th>Title</th>
+                            <th>Assigned By</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Due Date</th>
+                            <th>Action</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <% if (typeof tasks !=='undefined' && tasks.length> 0) { %>
+                            <% tasks.forEach(task=> { %>
+                              <tr>
+                                <td class="fw-semibold">
+                                  <%= task.title %>
+                                </td>
+                                <td>
+                                  <%= task.assignedBy ? task.assignedBy.name : 'Manager' %>
+                                </td>
+                                <td>
+                                  <% let priorityBadge='bg-secondary' ; if (task.priority==='Urgent' )
+                                    priorityBadge='bg-danger' ; else if (task.priority==='High' )
+                                    priorityBadge='bg-warning text-dark' ; else if (task.priority==='Medium' )
+                                    priorityBadge='bg-info text-dark' ; %>
+                                    <span class="badge <%= priorityBadge %>">
+                                      <%= task.priority %>
+                                    </span>
+                                </td>
+                                <% let statusBadge='bg-secondary' ; if (task.status==='Pending' )
+                                  statusBadge='bg-warning text-dark' ; else if (task.status==='In Progress' )
+                                  statusBadge='bg-primary' ; else if (task.status==='Submitted' )
+                                  statusBadge='bg-info text-dark' ; else if (task.status==='Completed' )
+                                  statusBadge='bg-success' ; else if (task.status==='Rejected' ) statusBadge='bg-danger'
+                                  ; %>
+                                  <td><span class="badge <%= statusBadge %>">
+                                      <%= task.status %>
+                                    </span></td>
+                                  <td>
+                                    <%= task.dueDate ? new Date(task.dueDate).toLocaleDateString() : 'N/A' %>
+                                  </td>
+                                  <td><a href="/tasks/<%= task._id %>" class="btn btn-sm btn-primary">Update</a></td>
+                              </tr>
+                              <% }) %>
+                                <% } else { %>
+                                  <tr>
+                                    <td colspan="6" class="text-center text-muted py-4">You have no tasks assigned right
+                                      now.</td>
+                                  </tr>
+                                  <% } %>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+                <% } %>
+    </main>
+
+    <%- include('../partials/footer') %>

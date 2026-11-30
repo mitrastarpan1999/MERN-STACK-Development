@@ -1,0 +1,96 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar', { user: data }) %>
+
+<main class="container my-5" style="max-width: 760px;">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <a href="/tasks/<%= task._id %>" class="text-decoration-none small text-muted">&larr; Back to Task Details</a>
+      <h2 class="fw-bold mb-0 mt-1">Edit Task</h2>
+    </div>
+  </div>
+
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div class="alert alert-danger py-2 small"><%= error %></div>
+  <% } %>
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-4">
+      <form action="/tasks/<%= task._id %>/edit" method="POST" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label class="form-label fw-semibold small">Task Title</label>
+          <input type="text" name="title" class="form-control" value="<%= task.title %>" >
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold small">Description</label>
+          <textarea name="description" rows="4" class="form-control"><%= task.description || '' %></textarea>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold small">Assign To</label>
+            <select name="assignedTo" class="form-select" required>
+              <% users.forEach(u => { %>
+                <option value="<%= u._id %>" <%= task.assignedTo && task.assignedTo.toString() === u._id.toString() ? 'selected' : '' %>>
+                  <%= u.name %> (<%= u.email %>)
+                </option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label fw-semibold small">Priority</label>
+            <select name="priority" class="form-select">
+              <option value="Low" <%= task.priority === 'Low' ? 'selected' : '' %>>Low</option>
+              <option value="Medium" <%= task.priority === 'Medium' ? 'selected' : '' %>>Medium</option>
+              <option value="High" <%= task.priority === 'High' ? 'selected' : '' %>>High</option>
+              <option value="Urgent" <%= task.priority === 'Urgent' ? 'selected' : '' %>>Urgent</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label fw-semibold small">Due Date</label>
+            <input
+              type="date"
+              name="dueDate"
+              class="form-control"
+              value="<%= task.dueDate ? new Date(task.dueDate).toISOString().split('T')[0] : '' %>"
+            >
+          </div>
+        </div>
+
+        <% if (task.attachments && task.attachments.length > 0) { %>
+          <div class="mb-3">
+            <label class="form-label fw-semibold small d-block">Current Attachments</label>
+            <div class="list-group">
+              <% task.attachments.forEach((file, idx) => { %>
+                <div class="list-group-item d-flex justify-content-between align-items-center py-2">
+                  <a href="<%= file.url %>" target="_blank" rel="noopener" class="small text-decoration-none">
+                    Attachment #<%= idx + 1 %> &nearr;
+                  </a>
+                  <div class="form-check mb-0">
+                    <input class="form-check-input" type="checkbox" name="removeAttachments" value="<%= file.publicId %>" id="remove_<%= idx %>">
+                    <label class="form-check-label small text-danger" for="remove_<%= idx %>">Remove</label>
+                  </div>
+                </div>
+              <% }) %>
+            </div>
+          </div>
+        <% } %>
+
+        <div class="mb-4">
+          <label class="form-label fw-semibold small">Add New Reference Attachments</label>
+          <input type="file" name="attachments" class="form-control" multiple>
+          <div class="form-text">Existing attachments will be kept unless marked for removal above.</div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+          <a href="/tasks/<%= task._id %>" class="btn btn-light">Cancel</a>
+          <button type="submit" class="btn btn-primary px-4">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,54 @@
+<%- include('partials/header', { title: 'Home | Assignment Task Management' }) %>
+<%- include('partials/navbar') %>
+
+<main class="container my-5">
+
+  <div class="p-5 mb-5 bg-white rounded-3 shadow-sm text-center border">
+    <h1 class="display-5 fw-bold text-dark">Welcome to Assignment Task Management</h1>
+    <p class="col-md-8 mx-auto fs-5 text-muted mt-3">
+      A centralized Role-Based Access Control (RBAC) platform to streamline task delegation, team collaboration, and progress tracking.
+    </p>
+    <div class="d-flex justify-content-center gap-3 mt-4">
+      <a href="/login" class="btn btn-primary btn-lg px-4">Login</a>
+      <a href="/register" class="btn btn-outline-secondary btn-lg px-4">Register</a>
+    </div>
+  </div>
+
+
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title fw-bold text-primary">Admin</h5>
+          <p class="card-text text-muted">
+            Manage system users, assign roles, oversee all tasks across departments, and monitor organization-wide reports.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title fw-bold text-success">Manager</h5>
+          <p class="card-text text-muted">
+            Create tasks, assign responsibilities to team members, set priorities and deadlines, and track team productivity.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title fw-bold text-dark">Employee</h5>
+          <p class="card-text text-muted">
+            View assigned tasks, update progress statuses, upload work attachments, and mark assignments as completed.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

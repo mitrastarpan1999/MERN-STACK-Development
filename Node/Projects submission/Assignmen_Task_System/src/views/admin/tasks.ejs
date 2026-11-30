@@ -1,0 +1,132 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar', { user: data }) %>
+
+<main class="container my-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+      <h2 class="fw-bold mb-1">Task Directory</h2>
+      <p class="text-muted small mb-0">
+        <% if (data.role === 'admin') { %>
+          Manage, monitor, and evaluate all organization tasks
+        <% } else if (data.role === 'manager') { %>
+          Track and review tasks assigned to your team
+        <% } else { %>
+          View your assigned tasks and submit deliverables
+        <% } %>
+      </p>
+    </div>
+
+    <% if (data.role === 'admin' || data.role === 'manager') { %>
+      <a href="/tasks/create" class="btn btn-primary px-4">
+        + Assign New Task
+      </a>
+    <% } %>
+  </div>
+
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+      <%= error %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  <% } %>
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+      <% if (typeof tasks !== 'undefined' && tasks.length > 0) { %>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th class="ps-4">Task Title</th>
+                <th>Assigned To</th>
+                <th>Assigned By</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Due Date</th>
+                <th class="text-end pe-4">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% tasks.forEach(task => { %>
+                <tr>
+                  <td class="ps-4 fw-semibold">
+                    <a href="/tasks/<%= task._id %>" class="text-decoration-none text-dark">
+                      <%= task.title %>
+                    </a>
+                  </td>
+
+                  <td>
+                    <%= task.assignedTo ? task.assignedTo.name : 'Unassigned' %>
+                  </td>
+
+                  <td>
+                    <%= task.assignedBy ? task.assignedBy.name : 'System' %>
+                  </td>
+
+                  <td>
+                    <% 
+                      let priorityBadge = 'bg-secondary';
+                      if (task.priority === 'Urgent') priorityBadge = 'bg-danger';
+                      else if (task.priority === 'High') priorityBadge = 'bg-warning text-dark';
+                      else if (task.priority === 'Medium') priorityBadge = 'bg-info text-dark';
+                    %>
+                    <span class="badge <%= priorityBadge %>"><%= task.priority %></span>
+                  </td>
+
+                  <td>
+                    <% 
+                      let statusBadge = 'bg-secondary';
+                      if (task.status === 'Pending') statusBadge = 'bg-warning text-dark';
+                      else if (task.status === 'In Progress') statusBadge = 'bg-primary';
+                      else if (task.status === 'Submitted') statusBadge = 'bg-info text-dark';
+                      else if (task.status === 'Completed') statusBadge = 'bg-success';
+                      else if (task.status === 'Rejected') statusBadge = 'bg-danger';
+                    %>
+                    <span class="badge <%= statusBadge %>"><%= task.status %></span>
+                  </td>
+
+                  <td class="text-muted small">
+                    <%= task.dueDate ? new Date(task.dueDate).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : 'No due date' %>
+                  </td>
+
+                  <td class="text-end pe-4">
+                    <div class="d-inline-flex gap-1">
+                      <a href="/tasks/<%= task._id %>" class="btn btn-sm btn-outline-primary">
+                        View
+                      </a>
+
+                      <% if (data.role === 'admin') { %>
+                        <a href="/tasks/<%= task._id %>/edit" class="btn btn-sm btn-outline-secondary">
+                          Edit
+                        </a>
+
+                        <form action="/tasks/<%= task._id %>/delete" method="POST" class="d-inline" onsubmit="return confirm('Delete this task permanently?');">
+                          <button type="submit" class="btn btn-sm btn-outline-danger">
+                            Delete
+                          </button>
+                        </form>
+                      <% } %>
+                    </div>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } else { %>
+        <div class="text-center py-5">
+          <h5 class="text-muted mb-2">No tasks found</h5>
+          <p class="text-muted small mb-0">
+            <% if (data.role === 'admin' || data.role === 'manager') { %>
+              Click <strong>+ Assign New Task</strong> above to create your first task.
+            <% } else { %>
+              You don't have any tasks assigned yet.
+            <% } %>
+          </p>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,40 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm" aria-label="Main navigation">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="<%= typeof user !== 'undefined' && user ? '/dashboard' : '/' %>">
+      Assignment Management System
+    </a> <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+      aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+        <% if (typeof user !=='undefined' && user) { %>
+          <li class="nav-item">
+            <a class="nav-link" href="/dashboard"><%= user.name %>'s Dashboard</a>
+          </li>
+          <% if (user.role==='admin' ) { %>
+            <li class="nav-item">
+              <a class="nav-link" href="/users">Manage Users</a>
+            </li>
+            <% } %>
+              <li class="nav-item">
+                <a class="nav-link" href="/tasks">Tasks</a>
+              </li>
+              <li class="nav-item">
+                <form action="/logout" method="get" class="d-inline">
+                  <button type="submit" class="btn btn-outline-danger btn-sm">Logout</button>
+                </form>
+              </li>
+              <% } else { %>
+                <li class="nav-item">
+                  <a class="nav-link" href="/login">Login</a>
+                </li>
+                <!-- <li class="nav-item">
+                  <a class="btn btn-primary btn-sm px-3" href="/register">Register</a>
+                </li> -->
+                <% } %>
+      </ul>
+    </div>
+  </div>
+</nav>
